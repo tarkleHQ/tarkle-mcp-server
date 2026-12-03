@@ -96,7 +96,7 @@ Add a remote (Streamable HTTP) MCP server with the URL `https://mcp.tarkle.tech/
 
 ## Tools
 
-The table lists the 102 tools of the Tarkle MCP server. Your assistant gets the tools the hosted server offers at the time: ask it to list the Tarkle tools to see them. Which ones a person can use depends on their role in each workspace and on what the workspace owner allows AI agents to do.
+The table lists the tools of the Tarkle MCP server. Your assistant gets the tools the hosted server offers at the time: ask it to list the Tarkle tools to see them. Which ones a person can use depends on their role in each workspace and on what the workspace owner allows AI agents to do.
 
 | Area | Tools |
 | --- | --- |
@@ -107,7 +107,7 @@ The table lists the 102 tools of the Tarkle MCP server. Your assistant gets the 
 | Documents | `tarkle_create_document`, `tarkle_fill_template`, `tarkle_edit_office_file`, `tarkle_edit_pdf`, `tarkle_convert_file` |
 | Organize | `tarkle_create_folder`, `tarkle_rename_file`, `tarkle_move_file`, `tarkle_copy_file`, `tarkle_rename_folder`, `tarkle_move_folder`, `tarkle_list_versions`, `tarkle_restore_version`, `tarkle_delete_files`, `tarkle_list_bin`, `tarkle_restore_from_bin` |
 | Tags and descriptions | `tarkle_update_details`, `tarkle_list_tags`, `tarkle_rename_tag`, `tarkle_delete_tag` |
-| Share links and galleries | `tarkle_create_transfer`, `tarkle_list_transfers`, `tarkle_update_transfer`, `tarkle_deliver_transfer_to_contacts`, `tarkle_create_gallery`, `tarkle_get_gallery_status` |
+| Share links and galleries | `tarkle_create_transfer`, `tarkle_list_transfers`, `tarkle_update_transfer`, `tarkle_deliver_transfer_to_contacts`, `tarkle_create_gallery` (free galleries) |
 | File requests | `tarkle_create_file_request`, `tarkle_list_file_requests`, `tarkle_get_file_request_submissions`, `tarkle_close_file_request`, `tarkle_reopen_file_request`, `tarkle_delete_file_request` |
 | Contacts and client portal | `tarkle_list_contacts`, `tarkle_create_contact`, `tarkle_update_contact`, `tarkle_add_contact_to_organization`, `tarkle_set_portal_access`, `tarkle_resend_portal_invite`, `tarkle_set_portal_storage_limit` |
 | People and teams | `tarkle_list_members`, `tarkle_list_roles`, `tarkle_invite_member`, `tarkle_change_member_role`, `tarkle_remove_member`, `tarkle_list_invitations`, `tarkle_resend_invitation`, `tarkle_cancel_invitation`, `tarkle_list_team_folders`, `tarkle_create_team_folder`, `tarkle_add_member_to_team_folder`, `tarkle_remove_member_from_team_folder`, `tarkle_set_team_folder_budget` |
