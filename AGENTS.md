@@ -20,3 +20,11 @@ Listing files for directories and agent marketplaces: `.claude-plugin/` and `.mc
 - Never claim a feature the server does not have. Check tool names and inputs against the live tool list before writing them.
 - Mark Pro-only tools as Pro (for example restoring an earlier version).
 - Never put secrets, tokens or access codes in this repository.
+
+## Claude plugin folder
+
+`plugins/tarkle/` is the folder submitted to Anthropic's plugin directory. Keep it to what that directory accepts from a non-Verified
+organization: `.claude-plugin/plugin.json` (directory listing fields only), `.claude-plugin/icon.png`, `.mcp.json` with `type` and `url`
+only, `README.md`, `LICENSE` and `skills/`. No AGENTS.md, CLAUDE.md, package.json, scripts or image names in its text. Its skills are a
+copy of `skills/` without the REST API section; when you change a skill, change both copies. Raise `version` in its plugin.json with
+every release.
