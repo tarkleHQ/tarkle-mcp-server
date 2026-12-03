@@ -136,7 +136,9 @@ The table lists the tools of the Tarkle MCP server. Your assistant gets the tool
 | Path | What it is |
 | --- | --- |
 | `gemini-extension.json` | Gemini CLI extension manifest: the Tarkle server |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, Cowork and claude.ai plugin: the manifest, and the Tarkle server listed on the plugin's Connectors tab |
+| `plugins/tarkle/` | The Claude plugin (Claude Code, Cowork and claude.ai), the folder submitted to Anthropic's plugin directory: its manifest, icon, `.mcp.json`, README, LICENSE and a copy of the two skills. It holds only what the Claude directory accepts. |
+| `.claude-plugin/marketplace.json` | The Claude Code marketplace: lists `plugins/tarkle` |
+| `.claude-plugin/plugin.json`, `.mcp.json` | The bundle OpenClaw and other Claude-bundle readers load from the repository root (`.mcp.json` keeps `"auth": "oauth"` for OpenClaw) |
 | `plugin.json`, `mcp.json` | Agent Plugins manifest and the Tarkle server, for Hermes Agent and the ChatGPT and Codex plugin directory |
 | `after-install.md` | Setup steps Hermes shows after install |
 | `skills/tarkle/SKILL.md` | Agent skill: how to use Tarkle's tools. Also on [skills.sh](https://skills.sh): `npx skills add tarkleHQ/tarkle-mcp-server` |
