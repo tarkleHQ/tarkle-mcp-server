@@ -115,6 +115,14 @@ The table lists the tools of the Tarkle MCP server. Your assistant gets the tool
 | Webhooks | `tarkle_list_webhooks`, `tarkle_create_webhook`, `tarkle_update_webhook`, `tarkle_delete_webhook`, `tarkle_test_webhook`, `tarkle_get_webhook_deliveries` |
 | Feedback to Tarkle | `tarkle_report_feedback` |
 
+## What this plugin runs and sends
+
+- **Nothing runs on your computer.** The plugin holds no code or scripts. It adds one remote MCP server, `https://mcp.tarkle.tech/mcp` (see `.mcp.json`), and two skills, which are text instructions for the assistant.
+- **One destination.** The assistant talks only to `mcp.tarkle.tech`, over HTTPS. Sign-in uses OAuth with your own Tarkle account; the plugin stores no password or API key.
+- **What is sent to Tarkle.** The inputs of each tool the assistant calls, for example a search query, a file name, text to save as a file, or the address of a file to save. Tarkle answers with the workspaces, files and links your account can open.
+- **What is not sent.** The plugin does not read your other files, your chat history or your environment variables, and it sends nothing to anyone other than Tarkle.
+- **What Tarkle keeps.** The files and changes you make through the tools, and a log of the actions in the workspace's activity log. See the Privacy Policy below for retention and deletion.
+
 ## Safety
 
 - Every call runs as the signed-in person, within their role in each workspace (owner, admin, member or viewer).
@@ -137,7 +145,7 @@ The table lists the tools of the Tarkle MCP server. Your assistant gets the tool
 | `GEMINI.md` | How the assistant uses Tarkle's tools |
 | `server.json` | Official MCP Registry entry (`tech.tarkle/tarkle`) |
 | `lhm.plugin.json` | LobeHub Marketplace listing |
-| `assets/logo.svg`, `assets/logo.png`, `assets/logo-400.png` | Tarkle logo (SVG, and PNG at 816 x 816 and 400 x 400) |
+| `assets/logo.svg`, `assets/logo.png`, `assets/logo-400.png` | Tarkle logo (SVG, and PNG at 816 x 816 and 400 x 400). `assets/logo.png` is the plugin icon in `.claude-plugin/plugin.json` |
 
 ## Privacy and support
 
