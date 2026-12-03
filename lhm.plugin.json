@@ -22,7 +22,8 @@
       "description": "List the Tarkle workspaces the signed-in user can reach, with their role and whether they can upload and share files there (canShare). Uploading and creating links or file requests only work where canShare is true.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -67,7 +68,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -103,7 +105,8 @@
           "workspaceId",
           "query"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -137,7 +140,8 @@
           "workspaceId",
           "fileId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -161,7 +165,8 @@
           "workspaceId",
           "fileId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -228,7 +233,8 @@
           "workspaceId",
           "question"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -330,7 +336,8 @@
           "workspaceId",
           "fileIds"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -354,7 +361,8 @@
           "workspaceId",
           "runId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -456,12 +464,13 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_get_activity",
-      "description": "The workspace's activity log, newest first: uploads, downloads, views of links and files, moves, renames, deletes, invitations, transfers, brand and API-key changes, each with who did it, when, which item and where it came from (the app, the API, an AI agent, Slack or a shared link). Defaults to the last 7 days and 50 events; limit goes up to 500. Filters: actor (a name), action (for example upload, download, view) and resource (file, folder, transfer). Sign-ins are logged too (action login, shown as “Signed in”): a visit after 30 quiet minutes counts as one. To give the person a PDF or CSV, save the rows with tarkle_upload_text.",
+      "description": "The workspace's activity log, newest first: uploads, downloads, views of links and files, moves, renames, deletes, invitations, transfers, brand and API-key changes, each with who did it, when, which item and where it came from (the app, the API, an AI agent, Slack or a shared link). Defaults to the last 7 days and 50 events; limit goes up to 500. Filters: actor (a name), action (for example upload, download, view), resource (file, folder, transfer), source (app, api, ai, slack, zapier, link, blocked, sign-in), outcome (done or blocked) and query (words that match the item, person, place or action). When more events match, the answer has nextCursor: pass it back as cursor for the next page (use it with the same filters). Sign-ins are logged too (action login, shown as “Signed in”): a visit after 30 quiet minutes counts as one. To give the person a PDF or CSV, save the rows with tarkle_upload_text.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -496,12 +505,46 @@
             "type": "string",
             "maxLength": 60,
             "description": "The kind of item to show, for example file, folder or transfer."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "app",
+              "api",
+              "ai",
+              "slack",
+              "zapier",
+              "link",
+              "blocked",
+              "sign-in",
+              "other"
+            ],
+            "description": "Where the events came from. link is a visit to a shared link; blocked is a refused visit."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "done",
+              "blocked"
+            ],
+            "description": "blocked shows only refused attempts."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words that match the item, the person, the place or the action."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "nextCursor of the previous answer, for the next page."
           }
         },
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -549,7 +592,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -601,7 +645,8 @@
           "summary",
           "details"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -641,7 +686,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -679,7 +725,8 @@
           "workspaceId",
           "name"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -703,7 +750,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -734,7 +782,8 @@
           "fileId",
           "name"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -792,7 +841,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -816,7 +866,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -848,7 +899,8 @@
           "tag",
           "name"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -878,7 +930,8 @@
           "workspaceId",
           "tag"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -916,7 +969,8 @@
           "fileId",
           "folderId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -947,7 +1001,8 @@
           "folderId",
           "name"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -983,7 +1038,8 @@
           "folderId",
           "parentFolderId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1026,7 +1082,8 @@
           "workspaceId",
           "fileId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1050,7 +1107,8 @@
           "workspaceId",
           "fileId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1089,7 +1147,8 @@
           "fileId",
           "versionId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1275,7 +1334,8 @@
           "workspaceId",
           "fileId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1392,7 +1452,8 @@
           "fileId",
           "to"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1493,12 +1554,13 @@
           "name",
           "format"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_fill_template",
-      "description": "fileId is a Word (.docx) template with {placeholders}; values maps each placeholder name, exactly as written in the template, to text, or to a list of rows for a repeated block or table row (for example items: [{ item: \"Setup\", price: \"100\" }]). Every placeholder needs a value and every value a placeholder; otherwise the call is refused and names what is missing, unused and the template's own placeholders. name sets the new file's name (default \"<template> (filled).docx\"). A NEW file is saved (the source or template is never changed) and its fileId is returned; a taken name is refused (NAME_TAKEN). The same generators and limits as the Tarkle chat and the API.",
+      "description": "fileId is a Word (.docx) template with {placeholders}; values maps each placeholder name, exactly as written in the template, to text, or to a list of rows for a repeated block or table row (for example items: [{ task: \"Setup\", hours: \"4\" }]). Every placeholder needs a value and every value a placeholder; otherwise the call is refused and names what is missing, unused and the template's own placeholders. name sets the new file's name (default \"<template> (filled).docx\"). A NEW file is saved (the source or template is never changed) and its fileId is returned; a taken name is refused (NAME_TAKEN). The same generators and limits as the Tarkle chat and the API.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1560,7 +1622,8 @@
           "fileId",
           "values"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1796,7 +1859,8 @@
           "workspaceId",
           "fileId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1831,7 +1895,8 @@
           "workspaceId",
           "fileIds"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1869,7 +1934,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1895,7 +1961,8 @@
             "description": "The name to save a single chosen file under, for example \"Signed contract.pdf\"."
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1936,7 +2003,8 @@
           "fileName",
           "content"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -1983,7 +2051,8 @@
           "fileName",
           "contentBase64"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2053,7 +2122,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2094,7 +2164,8 @@
           "fileName",
           "sizeBytes"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2123,7 +2194,8 @@
         "required": [
           "sessionId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2141,12 +2213,13 @@
         "required": [
           "sessionId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_list_transfers",
-      "description": "The workspace's existing share links, newest first: transfers, video and audio links, galleries and Feedback boards. Each has its transferId, title, kind, link, status (active, disabled, used for a link that opened once, expired), expiry, whether it has a password, view and download counts, and createdByYou. Owners and admins see every link in the workspace, a member sees the ones they created, a viewer sees none. query matches the title; kind is one of transfer, video, audio, gallery, canvas. Pass nextCursor back as cursor for the next page. No password, recipient list or file contents are returned.",
+      "description": "The workspace's existing share links, newest first: transfers, video and audio links, galleries and Feedback boards. Each has its transferId, title, kind, link, status (active, disabled, used for a link that opened once, expired), expiry, whether it has a password, view and download counts, and createdByYou. Owners and admins see every link in the workspace, a member sees the ones they created, a viewer sees none. query matches the title; kind is one of transfer, video, audio, gallery, canvas. Pass nextCursor back as cursor for the next page. A short page, or one that shows no links, is not the end while nextCursor is there (some links can be left out of a page). No password, recipient list or file contents are returned.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2186,7 +2259,66 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "tarkle_get_transfer_events",
+      "description": "The access log of one share link, newest first: each event has its time (ISO 8601 UTC), type (viewed, downloaded, file_downloaded, uploaded, denied, cta_clicked), the person's email when the visitor was identified, the file for a download, and where and on what the visitor came from: city, region, country code, device, browser, system, referrer, session, page and seconds. Owners and admins also get the visitor's IP address (empty after 90 days); a member sees only the links they created, without addresses. type, since and until (a day such as 2026-11-26, or an ISO 8601 time; until is exclusive) narrow it. Pass nextCursor back as cursor for the next page. Use tarkle_list_transfers to find the transferId. This reads many rows, so it counts as a heavy request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace's id from tarkle_list_workspaces."
+          },
+          "transferId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,18}$",
+            "description": "The share link's id, from tarkle_create_transfer or tarkle_list_transfers."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "viewed",
+              "downloaded",
+              "file_downloaded",
+              "uploaded",
+              "denied",
+              "cta_clicked"
+            ],
+            "description": "Only events of this type."
+          },
+          "since": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Only events at or after this day (2026-11-26) or ISO 8601 time."
+          },
+          "until": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Only events before this day or ISO 8601 time."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "How many events to return in one page. 50 when omitted."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "The nextCursor from the previous answer, to get the next page."
+          }
+        },
+        "required": [
+          "workspaceId",
+          "transferId"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2194,7 +2326,8 @@
       "description": "The signed-in person this connection acts as (userId, name, email), the organization they own with its plan (free, pro or agency; null when they own none), and what this connection may do (its permissions). Use tarkle_list_workspaces for the workspaces and the person's role in each.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2212,7 +2345,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2267,12 +2401,13 @@
           "fileIds",
           "title"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_create_gallery",
-      "description": "Turn a folder of photos (folderId from tarkle_list_folders) into a public gallery at /g/<slug>. The photos are the JPG, PNG and WebP files directly in the folder, up to 500. Without a price (the default) it's a free gallery: everyone can view it, watermarked only if watermark is true. With a price it's a paid gallery: visitors see every photo as a lower-resolution watermarked preview (previewMode \"all\", the default) or only the first previewCount photos with the rest blurred (\"first\"); they pay with PayPal or card, whichever the workspace connected, then download every original for 30 days, with no account -- needs Pro and PayPal or Stripe connected in Settings > Integrations, otherwise the answer says what to do. Returns galleryUrl (/g/..., browse) and, only for a paid gallery, payUrl (/pay/..., opens checkout directly; after paying the buyer lands on the unlocked gallery). Creating it sends no email; a paid sale gets the buyer a receipt with their own download link, and the workspace owner a sale notice. Asks for confirmation first: the first call creates nothing and describes the gallery (photo count, price if any, client); ask the user, then call again with the same inputs and the confirmationCode from the first answer.",
+      "description": "Turn a folder of photos (folderId from tarkle_list_folders) into a free public gallery at /g/<slug>. The photos are the JPG, PNG and WebP files directly in the folder, up to 500. Everyone with the link can view it, watermarked only if watermark is true. Returns galleryUrl. Creating it sends no email. Asks for confirmation first: the first call creates nothing and describes the gallery (photo count, client); ask the user, then call again with the same inputs and the confirmationCode from the first answer.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2292,44 +2427,19 @@
             "maxLength": 120,
             "description": "The title of the gallery."
           },
-          "price": {
-            "type": "string",
-            "pattern": "^\\d{1,5}(\\.\\d{1,2})?$",
-            "description": "The price in the currency's main unit, for example \"600\" or \"49.90\". Omit it for a free gallery."
-          },
-          "currency": {
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 3,
-            "description": "The currency the buyer pays in. One of USD, EUR, GBP, CAD, AUD, CHF, SEK, NOK, DKK, PLN, CZK, NZD, SGD, HKD, MXN. Only used with a price; USD when omitted."
-          },
           "watermark": {
             "type": "boolean",
-            "description": "Only for a free gallery -- a paid gallery is always watermarked until bought. Default false."
+            "description": "Show a watermark on the photos. Default false."
           },
           "clientName": {
             "type": "string",
             "maxLength": 120,
             "description": "Who the gallery is for. It is shown on the gallery as \"For <name>\"."
           },
-          "previewMode": {
-            "type": "string",
-            "enum": [
-              "all",
-              "first"
-            ],
-            "description": "Only for a paid gallery. \"all\" shows every photo as a watermarked preview; \"first\" shows only the first previewCount photos and blurs the rest. \"all\" is used when omitted."
-          },
-          "previewCount": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 6,
-            "description": "With previewMode \"first\": how many photos show before payment. Default 3."
-          },
           "confirmationCode": {
             "type": "string",
             "maxLength": 64,
-            "description": "The code from the first answer of this tool for these exact inputs. Send it only after the user approved sharing (and, with a price, selling) this folder."
+            "description": "The code from the first answer of this tool for these exact inputs. Send it only after the user approved sharing this folder."
           }
         },
         "required": [
@@ -2337,36 +2447,13 @@
           "folderId",
           "title"
         ],
-        "additionalProperties": false
-      }
-    },
-    {
-      "name": "tarkle_get_gallery_status",
-      "description": "Show a paid gallery's sales (galleryId from tarkle_create_gallery): its gallery and pay links, price, and every purchase (status completed or refunded, amount, currency, buyer name and email, paid_at, access_until). Only a completed purchase means the client paid; never tell the user someone paid without one. Not useful on a free gallery -- it has no purchases.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "workspaceId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The workspace's id, from tarkle_list_workspaces."
-          },
-          "galleryId": {
-            "type": "string",
-            "pattern": "^[0-9]{1,18}$",
-            "description": "The gallery's id, from tarkle_create_gallery."
-          }
-        },
-        "required": [
-          "workspaceId",
-          "galleryId"
-        ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_deliver_transfer_to_contacts",
-      "description": "Add contacts (contactId from tarkle_list_contacts) to a transfer (transferId from tarkle_create_transfer) so it shows in their client portal. No email is sent; a contact sees it only while their portal access is on (tarkle_set_portal_access). Plain file transfers only; a paid transfer is refused. Asks for confirmation first: the first call changes nothing; ask the user, then call again with the same inputs and the confirmationCode from the first answer.",
+      "description": "Add contacts (contactId from tarkle_list_contacts) to a transfer (transferId from tarkle_create_transfer) so it shows in their client portal. No email is sent; a contact sees it only while their portal access is on (tarkle_set_portal_access). Plain file transfers only; other kinds of share link are refused. Asks for confirmation first: the first call changes nothing; ask the user, then call again with the same inputs and the confirmationCode from the first answer.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2401,12 +2488,13 @@
           "transferId",
           "contactIds"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_update_transfer",
-      "description": "Change a plain transfer (transferId from tarkle_create_transfer). viewOnly true: the people it is delivered to can only view its files; false: they can download them. expiresAt: an ISO date in the future (at most three years ahead), or null for no expiry. A paid transfer is refused. Turning view only OFF asks for confirmation first: the first call changes nothing; ask the user, then call again with the same inputs and the confirmationCode from the first answer.",
+      "description": "Change a plain transfer (transferId from tarkle_create_transfer). viewOnly true: the people it is delivered to can only view its files; false: they can download them. expiresAt: an ISO date in the future (at most three years ahead), or null for no expiry. Only plain transfers can be changed here. Turning view only OFF asks for confirmation first: the first call changes nothing; ask the user, then call again with the same inputs and the confirmationCode from the first answer.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2446,7 +2534,8 @@
           "workspaceId",
           "transferId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2491,7 +2580,8 @@
           "workspaceId",
           "title"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2515,7 +2605,8 @@
           "workspaceId",
           "requestId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2544,7 +2635,8 @@
           "workspaceId",
           "requestId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2573,7 +2665,8 @@
           "workspaceId",
           "requestId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2600,7 +2693,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2624,7 +2718,8 @@
           "workspaceId",
           "requestId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2642,7 +2737,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2671,7 +2767,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2718,7 +2815,8 @@
           "email",
           "firstName"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2749,7 +2847,8 @@
           "contactId",
           "organizationName"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2783,7 +2882,8 @@
           "workspaceId",
           "contactId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2817,7 +2917,8 @@
           "contactId",
           "enabled"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2846,7 +2947,8 @@
           "workspaceId",
           "contactId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2877,7 +2979,8 @@
           "contactId",
           "limitGb"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2895,7 +2998,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2939,7 +3043,8 @@
           "workspaceId",
           "name"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -2973,7 +3078,8 @@
           "workspaceId",
           "teamFolderId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3013,7 +3119,8 @@
           "email",
           "role"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3043,7 +3150,8 @@
           "teamFolderId",
           "memberUserId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3073,7 +3181,8 @@
           "teamFolderId",
           "memberUserId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3091,7 +3200,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3130,7 +3240,8 @@
           "memberUserId",
           "role"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3164,7 +3275,8 @@
           "workspaceId",
           "memberUserId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3182,7 +3294,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3211,7 +3324,8 @@
           "workspaceId",
           "invitationId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3240,7 +3354,8 @@
           "workspaceId",
           "invitationId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3248,7 +3363,8 @@
       "description": "The roles in a workspace and what each can do: owner (the creator, cannot be given), admin, member and viewer. Use it before tarkle_invite_member or tarkle_change_member_role to explain the choice to the person.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3267,7 +3383,8 @@
         "required": [
           "domain"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3710,7 +3827,8 @@
           "industry",
           "summary"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -3734,7 +3852,8 @@
           "workspaceId",
           "brandId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4160,7 +4279,8 @@
           "workspaceId",
           "brandId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4261,7 +4381,8 @@
           "slot",
           "url"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4292,7 +4413,8 @@
           "brandId",
           "domain"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4316,7 +4438,8 @@
           "workspaceId",
           "brandId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4345,7 +4468,8 @@
           "workspaceId",
           "brandId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4375,7 +4499,8 @@
           "workspaceId",
           "domain"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4393,7 +4518,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4416,7 +4542,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4424,7 +4551,8 @@
       "description": "Before creating a workspace: the person's plan (free, pro or agency), the data regions they can choose from (id, name, description, compliance), suggestedRegion (from their organization's preference or where they signed up; only a suggestion), and whether a new workspace can be created now (canCreateWorkspace, reason, workspaceLimit). An account on a reseller's platform gets regionSetByProvider true and no regions: its provider set where its workspaces are stored, so do not ask about a region. canCreateForClient is true on the Agency plan (tarkle_create_workspace with clientEmail). Follow the next field.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4448,7 +4576,8 @@
         "required": [
           "slug"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4499,7 +4628,8 @@
         "required": [
           "name"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4517,7 +4647,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4675,7 +4806,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4704,7 +4836,8 @@
           "workspaceId",
           "slug"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4750,15 +4883,17 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_get_organization",
-      "description": "The organization the signed-in person owns or is an admin of (the account that holds the workspaces): name, description, website, business and contact emails, plan (free, pro or agency), your role in it, and whether it has a logo. Billing and plan changes stay in Tarkle.",
+      "description": "The organization the signed-in person owns or is an admin of (the account that holds the workspaces): name, description, website, business and contact emails, plan (free, pro or agency), your role in it, and whether it has a logo. Plan changes are made in the Tarkle app.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4827,7 +4962,8 @@
             "description": "The code from the first answer of this tool for these exact inputs. Send it only after the user approved these changes."
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4857,7 +4993,8 @@
             "description": "The workspace that holds the file, from tarkle_list_workspaces. Send it with fileId."
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4875,7 +5012,8 @@
         "required": [
           "workspaceId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4909,11 +5047,14 @@
                 "contact.created",
                 "file.uploaded",
                 "gallery.paid",
-                "item.details_changed"
+                "item.details_changed",
+                "transfer.opened",
+                "transfer.downloaded",
+                "transfer.access_denied"
               ]
             },
             "minItems": 1,
-            "maxItems": 11,
+            "maxItems": 14,
             "description": "The event names to send, named exactly. Ask the user which events they want."
           },
           "description": {
@@ -4939,7 +5080,8 @@
           "url",
           "events"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -4978,11 +5120,14 @@
                 "contact.created",
                 "file.uploaded",
                 "gallery.paid",
-                "item.details_changed"
+                "item.details_changed",
+                "transfer.opened",
+                "transfer.downloaded",
+                "transfer.access_denied"
               ]
             },
             "minItems": 1,
-            "maxItems": 11,
+            "maxItems": 14,
             "description": "The new list of event names, named exactly. It replaces the current list. Ask the user which events they want."
           },
           "description": {
@@ -5011,7 +5156,8 @@
           "workspaceId",
           "webhookId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -5040,7 +5186,8 @@
           "workspaceId",
           "webhookId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -5064,7 +5211,8 @@
           "workspaceId",
           "webhookId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
@@ -5094,7 +5242,8 @@
           "workspaceId",
           "webhookId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
       }
     }
   ]
