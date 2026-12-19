@@ -14,7 +14,7 @@ Add Tarkle from the Claude directory, in Claude Code, Cowork or claude.ai. Claud
 ## What you can do
 
 - **Find and read:** list workspaces, folders and files, search the words inside files, read a file, and get a short-lived download link.
-- **Upload:** save text or a small file, fetch a file from a public web address, or open a browser upload page for larger files.
+- **Upload:** save text or a small file, fetch a file from a public web address, upload a larger file in parts (Tarkle gives the assistant secure upload links, the file is sent straight to Tarkle's storage, and the upload is then finished), or open a browser upload page for a file only you have.
 - **Organize:** create, rename, move and copy files and folders, set tags and descriptions, delete files to the recovery bin and restore them.
 - **Send:** create a public share link for files, list your links, and make a link view only or change its expiry.
 - **Receive:** create a file request link that collects uploads into a folder, list requests, read what was submitted, and close, reopen or delete a request.
