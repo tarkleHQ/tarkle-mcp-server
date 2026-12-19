@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="Tarkle" width="64" height="64">
 
-**Upload, manage and share your business files.**
+**Upload, manage and share your files.**
 
 Tarkle is a file sharing service. Connect it to your AI assistant to find, read, upload and organize your files, create public share links and collect files with file request links.
 
@@ -101,7 +101,7 @@ Your assistant gets the tools the hosted server offers at the time: ask it to li
 | --- | --- |
 | Account and workspaces | `tarkle_whoami`, `tarkle_list_workspaces` |
 | Find and read | `tarkle_list_files`, `tarkle_list_folders`, `tarkle_search_files`, `tarkle_read_file`, `tarkle_get_download_link` |
-| Add files | `tarkle_upload_text`, `tarkle_upload_file`, `tarkle_upload_from_url`, `tarkle_start_upload`, `tarkle_get_upload_parts`, `tarkle_get_upload_status`, `tarkle_get_upload_page` |
+| Add files | `tarkle_upload_text`, `tarkle_upload_file`, `tarkle_upload_from_url`, `tarkle_get_upload_page` |
 | Organize | `tarkle_create_folder`, `tarkle_rename_file`, `tarkle_move_file`, `tarkle_copy_file`, `tarkle_rename_folder`, `tarkle_move_folder`, `tarkle_update_details`, `tarkle_delete_files`, `tarkle_list_bin`, `tarkle_restore_from_bin` |
 | Share links | `tarkle_create_transfer`, `tarkle_list_transfers`, `tarkle_update_transfer` |
 | File requests | `tarkle_create_file_request`, `tarkle_list_file_requests`, `tarkle_get_file_request_submissions`, `tarkle_close_file_request`, `tarkle_reopen_file_request`, `tarkle_delete_file_request` |

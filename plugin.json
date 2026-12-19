@@ -48,7 +48,7 @@
         "termsOfServiceURL": "https://tarkle.tech/terms",
         "defaultPrompt": [
           "Which Tarkle workspaces can I use?",
-          "Find what my files say about pricing.",
+          "Find what my files say about the project deadline.",
           "Create a file request link that uploads into a new folder called Tax 2026."
         ],
         "brandColor": "#714CB6",

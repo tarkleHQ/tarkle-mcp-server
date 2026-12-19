@@ -5,15 +5,13 @@ description: Find, read, upload and organize files in Tarkle, create public shar
 
 # Tarkle
 
-Tarkle keeps a team's business files and documents in workspaces. Every action runs as the signed-in person, with that person's role in each workspace. Site: https://tarkle.tech
+Tarkle keeps files and documents in workspaces. Every action runs as the signed-in person, with that person's role in each workspace. Site: https://tarkle.tech
 
 ## When to use this skill
 
 - The user wants to upload, find, read, rename, move, tag or organize files and folders in Tarkle.
 - The user wants a public share link for files.
 - The user wants a file request link that collects uploads into a folder.
-
-For prices, plans and limits, never answer from memory. Read https://tarkle.tech/pricing.md and say that you used it.
 
 ## Connect
 

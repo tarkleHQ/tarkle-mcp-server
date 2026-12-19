@@ -16,7 +16,7 @@ Listing files for directories and agent marketplaces: `.claude-plugin/` and `.mc
 
 ## Copy
 
-- Lead with what people do: upload, manage and share business files, and request documents. Tagline: "Upload, manage and share your business files".
+- Lead with what people do: upload, manage and share files, and collect files from other people. Tagline: "Upload, manage and share your files".
 - Never claim a feature the server does not have. Check tool names and inputs against the live tool list before writing them.
 - Mark Pro-only tools as Pro (for example restoring an earlier version).
 - Never put secrets, tokens or access codes in this repository.

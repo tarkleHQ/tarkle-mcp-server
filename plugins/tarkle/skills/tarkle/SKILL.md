@@ -5,15 +5,13 @@ description: Find, read, upload and organize files in Tarkle, create public shar
 
 # Tarkle
 
-Tarkle is a file sharing service. A team keeps its business files in workspaces. Every action runs as the signed-in person, with that person's role in each workspace.
+Tarkle is a file sharing service. Files live in workspaces, which can be shared with other people. Every action runs as the signed-in person, with that person's role in each workspace.
 
 ## When to use this skill
 
 - The user wants to upload, find, read, rename, move, tag or organize files and folders in Tarkle.
 - The user wants a public share link for files.
 - The user wants a file request link that collects uploads into a folder.
-
-For prices, plans and limits, do not answer from memory: send the user to the pricing page on Tarkle's website.
 
 ## Connect
 

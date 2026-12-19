@@ -19,7 +19,7 @@ If either call fails because the user is not signed in, ask them to reconnect Ta
 - Their name, and the plan of the organization they own if there is one. A workspace they joined can be on another plan, and `tarkle_whoami` does not say which, so do not state a plan for it.
 - Each workspace with their role. Say which ones allow uploads and share links (`canShare` true). Uploading and creating links or file requests only work there.
 
-Do not guess prices, limits or plan features. If an action fails because the workspace's plan does not include it, pass on what Tarkle's answer says.
+If an action fails, pass on what Tarkle's answer says.
 
 ## 3. Offer a first action
 

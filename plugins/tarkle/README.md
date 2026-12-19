@@ -1,6 +1,6 @@
 # Tarkle for Claude
 
-Tarkle is a file sharing service. Teams keep their business files in shared workspaces, send files with a public link and collect files from other people with a file request link. This plugin connects Claude to your Tarkle account, so Claude can find, read, upload and organize your files, and create share links and file requests for you, from Claude Code, Cowork and claude.ai.
+Tarkle is a file sharing service. People keep their files in workspaces, send files with a public link and collect files from other people with a file request link. This plugin connects Claude to your Tarkle account, so Claude can find, read, upload and organize your files, and create share links and file requests for you, from Claude Code, Cowork and claude.ai.
 
 ## Install
 
