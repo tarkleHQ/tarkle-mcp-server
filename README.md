@@ -102,18 +102,31 @@ The table lists the tools of the Tarkle MCP server. Your assistant gets the tool
 | --- | --- |
 | Account and workspaces | `tarkle_whoami`, `tarkle_list_workspaces`, `tarkle_get_usage`, `tarkle_list_regions`, `tarkle_create_workspace`, `tarkle_check_workspace_url`, `tarkle_set_workspace_url`, `tarkle_get_workspace_settings`, `tarkle_update_workspace_settings`, `tarkle_set_workspace_logo`, `tarkle_connect_workspace_domain`, `tarkle_check_workspace_domain`, `tarkle_remove_workspace_domain`, `tarkle_get_organization`, `tarkle_update_organization`, `tarkle_set_organization_logo` |
 | Find and read | `tarkle_list_files`, `tarkle_list_folders`, `tarkle_search_files`, `tarkle_read_file`, `tarkle_get_download_link`, `tarkle_get_activity`, `tarkle_get_received_emails` |
-| Answers and data | `tarkle_ask`, `tarkle_extract_data`, `tarkle_get_extraction`, `tarkle_split_document` |
+| Answers | `tarkle_ask` |
 | Add files | `tarkle_upload_text`, `tarkle_upload_file`, `tarkle_upload_from_url`, `tarkle_start_upload`, `tarkle_get_upload_parts`, `tarkle_get_upload_status`, `tarkle_get_upload_page` |
 | Documents | `tarkle_create_document`, `tarkle_fill_template`, `tarkle_edit_office_file`, `tarkle_edit_pdf`, `tarkle_convert_file` |
 | Organize | `tarkle_create_folder`, `tarkle_rename_file`, `tarkle_move_file`, `tarkle_copy_file`, `tarkle_rename_folder`, `tarkle_move_folder`, `tarkle_list_versions`, `tarkle_restore_version`, `tarkle_delete_files`, `tarkle_list_bin`, `tarkle_restore_from_bin` |
 | Tags and descriptions | `tarkle_update_details`, `tarkle_list_tags`, `tarkle_rename_tag`, `tarkle_delete_tag` |
-| Share links and galleries | `tarkle_create_transfer`, `tarkle_list_transfers`, `tarkle_update_transfer`, `tarkle_deliver_transfer_to_contacts`, `tarkle_create_gallery` (free galleries) |
+| Share links and galleries | `tarkle_create_transfer`, `tarkle_list_transfers`, `tarkle_get_transfer_events`, `tarkle_update_transfer`, `tarkle_deliver_transfer_to_contacts`, `tarkle_create_gallery` (free galleries) |
 | File requests | `tarkle_create_file_request`, `tarkle_list_file_requests`, `tarkle_get_file_request_submissions`, `tarkle_close_file_request`, `tarkle_reopen_file_request`, `tarkle_delete_file_request` |
 | Contacts and client portal | `tarkle_list_contacts`, `tarkle_create_contact`, `tarkle_update_contact`, `tarkle_add_contact_to_organization`, `tarkle_set_portal_access`, `tarkle_resend_portal_invite`, `tarkle_set_portal_storage_limit` |
 | People and teams | `tarkle_list_members`, `tarkle_list_roles`, `tarkle_invite_member`, `tarkle_change_member_role`, `tarkle_remove_member`, `tarkle_list_invitations`, `tarkle_resend_invitation`, `tarkle_cancel_invitation`, `tarkle_list_team_folders`, `tarkle_create_team_folder`, `tarkle_add_member_to_team_folder`, `tarkle_remove_member_from_team_folder`, `tarkle_set_team_folder_budget` |
 | Brand pages | `tarkle_list_brands`, `tarkle_get_brand`, `tarkle_create_brand`, `tarkle_update_brand`, `tarkle_import_brand_file`, `tarkle_lookup_brand_domain`, `tarkle_connect_brand_domain`, `tarkle_check_brand_domain`, `tarkle_disconnect_brand_domain` |
 | Webhooks | `tarkle_list_webhooks`, `tarkle_create_webhook`, `tarkle_update_webhook`, `tarkle_delete_webhook`, `tarkle_test_webhook`, `tarkle_get_webhook_deliveries` |
 | Feedback to Tarkle | `tarkle_report_feedback` |
+
+## What Tarkle's tools can do
+
+Most tools only read: they list and search your workspaces, files, folders, tags, share links and activity, and read what is inside files. Other tools change things in your Tarkle account. Each tool acts as the person who signed in, in the workspaces where their role allows it.
+
+- **Send.** Tools can make Tarkle send email: an invitation to join a workspace (and the same invitation sent again), and a client portal invitation when you turn a contact's portal access on. Tools can add a webhook, and Tarkle then sends that workspace's events to the web address you give. `tarkle_report_feedback` sends your name, your email and your note to the Tarkle team.
+- **Publish.** Tools can create public share links, transfers, free galleries, file requests with a public upload link and brand pages. They can connect a custom domain to a workspace or a brand page, and change the workspace's address, logo and settings and your organization's details and logo. Anyone with a public link can open it.
+- **Delete.** Tools can move files to the recovery bin (a file leaves the bin when the plan's bin retention ends), remove a tag from every file and folder, delete or close file requests, delete webhooks, cancel invitations, remove people from a workspace or a team folder, and remove a custom domain (links on it stop working).
+- **Pay.** No tool buys, upgrades or charges anything, and no tool sells files. Asking questions about your files and preparing scans or recordings for search spend the workspace's AI credits. Inviting a member uses a seat on plans with a seat limit, and creating a workspace counts toward the plan's workspace limit.
+- **Change access.** Tools can invite people, change a member's role (an Admin can manage the team and billing), remove members, add people to a team folder, switch a contact's client portal access on or off, and set a contact's upload limit.
+- **Fetch.** `tarkle_upload_from_url` downloads a file from a public https address you give it and saves it in your workspace (up to 50 MB).
+
+Many of these tools first return a preview, and your assistant asks you to confirm before it goes ahead. Tarkle does not enforce that step in the connector, so connect only an assistant you trust. A workspace owner can turn off groups of actions for AI assistants and hide folders from them in Settings > AI agents. You can disconnect Tarkle at any time.
 
 ## What this plugin runs and sends
 
