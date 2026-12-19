@@ -1,8 +1,8 @@
 {
   "name": "tarkle",
   "displayName": "Tarkle",
-  "version": "1.1.4",
-  "description": "Find, read, upload, organize and share your team's business files, and request documents from clients and partners. Some tools send invitations, publish public share links, delete to the recovery bin and change member access.",
+  "version": "1.2.0",
+  "description": "Tarkle is a file sharing service. Find, read, upload and organize your files, create public share links and collect files with file requests. Files Tarkle has not read yet are read with OpenAI models; deleted files go to the recovery bin.",
   "author": {
     "name": "Tarkle",
     "email": "team@tarkle.tech",
@@ -11,11 +11,22 @@
   "homepage": "https://tarkle.tech/docs/mcp",
   "repository": "https://github.com/tarkleHQ/tarkle-mcp-server",
   "license": "Apache-2.0",
-  "keywords": ["files", "file-sharing", "file-requests", "documents", "folders", "mcp"],
+  "keywords": [
+    "files",
+    "file-sharing",
+    "file-requests",
+    "documents",
+    "folders",
+    "mcp"
+  ],
   "icon": "./assets/logo.png",
   "documentationUrl": "https://tarkle.tech/docs/mcp",
   "supportUrl": "https://tarkle.tech/contact",
   "privacyPolicyUrl": "https://tarkle.tech/privacy",
   "termsOfServiceUrl": "https://tarkle.tech/terms",
-  "network": { "hosts": ["mcp.tarkle.tech"] }
+  "network": {
+    "hosts": [
+      "mcp.tarkle.tech"
+    ]
+  }
 }

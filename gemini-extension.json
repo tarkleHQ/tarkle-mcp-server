@@ -1,7 +1,7 @@
 {
   "name": "tarkle",
-  "version": "1.1.2",
-  "description": "Upload, store and manage your team's files and folders from Gemini CLI. Share files and request documents from your team, clients and partners on your own domain, without leaving your terminal.",
+  "version": "1.2.0",
+  "description": "Find, read, upload and organize your files from Gemini CLI, create public share links and collect files with file requests.",
   "mcpServers": {
     "tarkle": {
       "url": "https://mcp.tarkle.tech/mcp",

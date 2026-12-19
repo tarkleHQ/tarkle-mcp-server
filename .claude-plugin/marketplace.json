@@ -5,12 +5,12 @@
     "email": "team@tarkle.tech",
     "url": "https://tarkle.tech"
   },
-  "description": "Tarkle's official plugin: upload, manage and share your business files from Claude Code and Cowork.",
+  "description": "Tarkle's official plugin: find, read, upload and share your files from Claude Code and Cowork.",
   "plugins": [
     {
       "name": "tarkle",
       "source": "./plugins/tarkle",
-      "description": "Upload, manage and share your business files. Connect Tarkle to upload, store and organize your team's files and folders, share files, and request documents from your team, clients and partners on your own domain."
+      "description": "Find, read, upload and organize your files, create public share links and collect files with file requests."
     }
   ]
 }

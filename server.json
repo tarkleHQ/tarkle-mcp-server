@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "tech.tarkle/tarkle",
   "title": "Tarkle",
-  "description": "Upload, manage and share your business files, and request documents from clients and partners.",
-  "version": "1.1.2",
+  "description": "Find, read, upload and organize your files, create public share links and collect files with file requests.",
+  "version": "1.2.0",
   "websiteUrl": "https://tarkle.tech/docs/mcp",
   "repository": {
     "url": "https://github.com/tarkleHQ/tarkle-mcp-server",

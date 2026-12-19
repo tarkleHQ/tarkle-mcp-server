@@ -1,8 +1,8 @@
 {
   "name": "tarkle",
   "displayName": "Tarkle",
-  "version": "1.1.6",
-  "description": "Find, read, upload, organize and share your team's business files, and request documents from clients and partners. Some tools send invitations, publish public share links, delete to the recovery bin and change member access.",
+  "version": "1.2.0",
+  "description": "Tarkle is a file sharing service. Find, read, upload and organize your files, create public share links and collect files with file requests. Files Tarkle has not read yet are read with OpenAI models; deleted files go to the recovery bin.",
   "author": {
     "name": "Tarkle",
     "email": "team@tarkle.tech",
@@ -20,7 +20,7 @@
     "mcp"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://tarkle.tech/docs/mcp",
+  "documentationUrl": "https://tarkle.tech/docs/mcp/claude",
   "supportUrl": "https://tarkle.tech/contact",
   "privacyPolicyUrl": "https://tarkle.tech/privacy",
   "termsOfServiceUrl": "https://tarkle.tech/terms"

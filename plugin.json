@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tarkle",
-  "version": "1.1.2",
-  "description": "Connect Tarkle to your AI assistant to upload, store and organize your team's files and folders, share files, and request documents from your team, clients and partners on your own domain.",
+  "version": "1.2.0",
+  "description": "Tarkle is a file sharing service. Find, read, upload and organize your files, create public share links and collect files with file requests. Files Tarkle has not read yet are read with OpenAI models; deleted files go to the recovery bin.",
   "author": {
     "name": "Tarkle",
     "email": "team@tarkle.tech",
@@ -30,18 +30,17 @@
     "com.openai": {
       "interface": {
         "displayName": "Tarkle",
-        "shortDescription": "Find, share and request files",
-        "longDescription": "Tarkle keeps your team's business files in shared workspaces. Connect it to search inside your files, read them, and get answers with links to the source. You can also save notes and reports as files, organize folders and tags, share files by link, and request documents from clients and partners with an upload link.\n\nTarkle acts as the signed-in person and only reaches the workspaces and files that person can open, with their role in each workspace. Public share links, file requests, deletions and other changes ask you to confirm before they happen. Deleted files go to the recovery bin. Some features, such as team folders and client portals, need a paid plan.",
+        "shortDescription": "Find, share and collect files",
+        "longDescription": "Tarkle is a file sharing service. Connect it to search inside your files, read them, save notes and reports as files, organize folders, create public share links and collect files with a file request link.\n\nTarkle acts as the signed-in person and only reaches the workspaces and files that person can open. Your assistant asks you to confirm public share links, file requests and deletions. When you search or read a scan or recording Tarkle has not read yet, Tarkle reads it with OpenAI models and sends its content to OpenAI; no model writes an answer for you but your own assistant.",
         "developerName": "Tarkle",
         "category": "Productivity",
         "capabilities": [
           "Search inside files",
           "Read files",
-          "Answer questions from files with sources",
           "Save text as files",
           "Organize files and folders",
-          "Share files by link",
-          "Request files with an upload link"
+          "Create public share links",
+          "Collect files with a file request link"
         ],
         "websiteURL": "https://tarkle.tech",
         "supportURL": "https://tarkle.tech/contact",
@@ -49,8 +48,8 @@
         "termsOfServiceURL": "https://tarkle.tech/terms",
         "defaultPrompt": [
           "Which Tarkle workspaces can I use?",
-          "Find what my files say about pricing and show the sources.",
-          "Create a link where a client can upload their documents."
+          "Find what my files say about pricing.",
+          "Create a file request link that uploads into a new folder called Tax 2026."
         ],
         "brandColor": "#714CB6",
         "composerIcon": "./assets/logo-400.png",
@@ -67,7 +66,7 @@
               "expected_behavior": "Lists the Reviewer Demo workspace with the user's role and says that uploads and share links are allowed there."
             },
             {
-              "description": "Search inside files and cite the source",
+              "description": "Search inside files",
               "prompt": "Search my Tarkle files for what the Free plan includes.",
               "tools_triggered": "tarkle_search_files",
               "expected_behavior": "Returns the matching passage from tarkle-one-page.pdf, including that the Free plan never expires, and names the file and page."
@@ -108,7 +107,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release in the plugin directory. Search, read and ask questions across your Tarkle files, save text as files, organize folders, share files by link and request files with an upload link."
+        "release_notes": "Search and read your files, save text as files, organize folders, create public share links and collect files with a file request link."
       }
     }
   }
