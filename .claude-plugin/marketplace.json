@@ -5,7 +5,7 @@
     "email": "team@tarkle.tech",
     "url": "https://tarkle.tech"
   },
-  "description": "Tarkle's official plugin: find, read, upload and share your files from Claude Code and Cowork.",
+  "description": "Tarkle plugin: find, read, upload and share your files from Claude Code and Cowork.",
   "plugins": [
     {
       "name": "tarkle",

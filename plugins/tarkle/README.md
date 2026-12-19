@@ -29,7 +29,7 @@ Tarkle acts as the signed-in person and only reaches the workspaces and files th
 - **Pay.** No tool buys, upgrades or charges anything, and no tool sells files.
 - **Other people.** No tool sends email, invites people, changes who has access to a workspace, or reports on who opened or downloaded a link.
 
-Many of these tools first return a preview, and your assistant asks you to confirm before it goes ahead. Tarkle does not enforce that step in the connector, so connect only an assistant you trust. A workspace owner can turn off groups of actions for AI assistants and hide folders from them in Settings > AI agents. You can disconnect Tarkle at any time.
+Many of these tools first return a preview, and your assistant asks you to confirm before it goes ahead. Tarkle checks the confirmation code, but an assistant could pass it on without asking you, so connect only an assistant you trust. A workspace owner can turn off groups of actions for AI assistants and hide folders from them in Settings > AI agents. You can disconnect Tarkle at any time.
 
 ## AI models
 
