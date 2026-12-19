@@ -12,7 +12,7 @@ Help the user check their connection and take a first useful action. Keep it sho
 1. Call `tarkle_whoami` to see who is signed in. It also gives the plan of the organization they own, or null when they own none.
 2. Call `tarkle_list_workspaces` to see the workspaces they can reach, their role in each, and `canShare`.
 
-If either call fails because the user is not signed in, ask them to reconnect Tarkle and sign in with their Tarkle account. If they have no workspace, tell them to create one at https://tarkle.tech first.
+If either call fails because the user is not signed in, ask them to reconnect Tarkle and sign in with their Tarkle account. If they have no workspace, tell them to create one on Tarkle's website first.
 
 ## 2. Tell the user what you found
 
@@ -25,7 +25,7 @@ Do not guess prices, limits or plan features. If an action fails because the wor
 
 Suggest two or three of these, using the user's own workspace names:
 
-- Find something inside their files: `tarkle_search_files`, then `tarkle_read_file` to read more of a match. It returns about 12,000 characters per call; when it says the text is truncated, read a PDF in page ranges (`fromPage`, `toPage`). For other formats, say that only the first part was read, and offer `tarkle_get_download_link` so the user can open the whole file.
+- Find something inside their files: `tarkle_search_files`, then `tarkle_read_file` to read more of a match. It returns about 12,000 characters per call; when it says the text is truncated, read a PDF in page ranges (`fromPage`, `toPage`). For other formats, say that only the first part was read, and offer the user a short-lived link to open the whole file.
 - Ask a question answered from their files, with sources: `tarkle_ask`.
 - Save notes or a report as a file: `tarkle_upload_text`.
 - Share files by link: `tarkle_create_transfer`.
