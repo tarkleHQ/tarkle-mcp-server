@@ -2,7 +2,7 @@
   "name": "tarkle",
   "displayName": "Tarkle",
   "version": "1.2.0",
-  "description": "Tarkle is a file sharing service. Find, read, upload and organize your files, create public share links and collect files with file requests. Files Tarkle has not read yet are read with OpenAI models; deleted files go to the recovery bin.",
+  "description": "Tarkle is a file sharing service. Find, read, upload and organize your files, create public share links and collect files with file requests. Files Tarkle has not prepared for search yet are processed by AI providers (OpenAI by default, or your organization's own key); deleted files go to the recovery bin.",
   "author": {
     "name": "Tarkle",
     "email": "team@tarkle.tech",
