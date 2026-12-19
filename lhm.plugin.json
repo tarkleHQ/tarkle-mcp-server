@@ -45,8 +45,7 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "description": "How many files to return per page. Defaults to 25."
+            "description": "How many files to return per page. Defaults to 25. At most 50; a larger number is read as that."
           },
           "folderId": {
             "type": "string",
@@ -65,9 +64,6 @@
             "description": "Only files that have this tag, anywhere in the library."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -92,8 +88,7 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 20,
-            "description": "How many passages to return. Defaults to 8."
+            "description": "How many passages to return. Defaults to 8. At most 20; a larger number is read as that."
           },
           "folderId": {
             "type": "string",
@@ -102,7 +97,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "query"
         ],
         "additionalProperties": false,
@@ -137,7 +131,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId"
         ],
         "additionalProperties": false,
@@ -162,7 +155,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId"
         ],
         "additionalProperties": false,
@@ -230,239 +222,7 @@
           }
         },
         "required": [
-          "workspaceId",
           "question"
-        ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      }
-    },
-    {
-      "name": "tarkle_extract_data",
-      "description": "Starts reading chosen fields out of up to 10 PDFs or pictures: for example an invoice's supplier, number, dates and total, or a contract's parties and terms. Takes a ready-made template (invoice, receipt, contract) or custom fields (up to 20; each has a name and a type: text, number, date, yes_no, choice or table, with options for a choice and columns for a table). The reading continues in the background; the call returns a runId and the credits quoted, and the answers are available through the extraction result for that runId, each with the page it was read from. Reading takes about 3 to 6 seconds a page. A value the document does not state is empty, never guessed. This spends credits, about 20 a page, charged for each file once read. There is no page limit other than the credits available. A password-protected or unreadable file is refused. Only files this person can open are read.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "workspaceId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The workspace's id."
-          },
-          "fileIds": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "minItems": 1,
-            "maxItems": 10,
-            "description": "Ids of the files to read. They must be PDFs or PNG, JPG or TIFF pictures."
-          },
-          "template": {
-            "type": "string",
-            "enum": [
-              "invoice",
-              "receipt",
-              "contract"
-            ],
-            "description": "A ready-made set of fields. Send this or fields."
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 40,
-                  "description": "The name of the field, used to label its answer."
-                },
-                "description": {
-                  "type": "string",
-                  "maxLength": 150,
-                  "description": "What to look for, to help Tarkle find the value."
-                },
-                "type": {
-                  "type": "string",
-                  "enum": [
-                    "text",
-                    "number",
-                    "date",
-                    "yes_no",
-                    "choice",
-                    "table"
-                  ],
-                  "description": "The kind of value the field holds."
-                },
-                "options": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "maxLength": 60
-                  },
-                  "maxItems": 20,
-                  "description": "For a choice field: the values it can take."
-                },
-                "columns": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "maxLength": 40
-                  },
-                  "maxItems": 8,
-                  "description": "For a table field: the names of the columns."
-                }
-              },
-              "required": [
-                "name"
-              ],
-              "additionalProperties": false
-            },
-            "minItems": 1,
-            "maxItems": 20,
-            "description": "Your own fields. Send this or template."
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "standard",
-              "deep"
-            ],
-            "description": "standard is used when omitted. deep costs about twice as much and is for hard documents."
-          }
-        },
-        "required": [
-          "workspaceId",
-          "fileIds"
-        ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      }
-    },
-    {
-      "name": "tarkle_get_extraction",
-      "description": "Returns the state of an extraction run (or of a document-split suggestion): status (queued, running, succeeded, failed) and, per file, its status and answers. Each file has one entry per field in the order asked, with value (as the document writes it), normalized (a plain number or an ISO date when the field is one), confidence, the page it was read from, and rows for a table. Corrections a person made in Tarkle are applied. Reading only: it costs nothing. A person sees their own runs; an owner or admin sees all of the workspace's.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "workspaceId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The workspace's id."
-          },
-          "runId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The runId of an extraction run or of a document-split suggestion."
-          }
-        },
-        "required": [
-          "workspaceId",
-          "runId"
-        ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      }
-    },
-    {
-      "name": "tarkle_split_document",
-      "description": "Cuts one PDF that holds several documents into separate PDFs, one per document, saved into the workspace's Split parts folder. Three modes. (1) With parts ([{ title, pages: [1,2,3] }], every page in at most one part, in the order to write them) it cuts immediately, costs nothing and returns the new files. (2) With sections ([{ name: 'Invoice', description: 'a bill with a total to pay', partitionKey: 'invoice number' }], up to 20) the pages are classified; this spends credits (about 21 a page) and returns a runId, and the suggested parts are available through the extraction result for that runId. The partitionKey tells two documents of the same kind apart, so two invoices in a row become two parts; optional rules change how pages are assigned. (3) With the runId of a finished suggestion, optionally with custom parts, it writes that run's parts as files. Only a PDF is accepted; a password-protected or unreadable file is refused. Only files this person can open are cut.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "workspaceId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The workspace's id."
-          },
-          "fileId": {
-            "type": "integer",
-            "minimum": 1,
-            "description": "The PDF to cut. Not needed when a runId is given."
-          },
-          "runId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "A finished suggestion: write its parts (or the parts you send) as files."
-          },
-          "sections": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 80,
-                  "description": "The kind of document to look for, for example Invoice."
-                },
-                "description": {
-                  "type": "string",
-                  "maxLength": 300,
-                  "description": "A short note on what this kind of document looks like, to help tell it from others."
-                },
-                "partitionKey": {
-                  "type": "string",
-                  "maxLength": 80,
-                  "description": "What tells two documents of this kind apart, such as 'invoice number': with it, two invoices that follow each other are two parts."
-                }
-              },
-              "required": [
-                "name"
-              ],
-              "additionalProperties": false
-            },
-            "minItems": 1,
-            "maxItems": 20,
-            "description": "Kinds of document to look for. Spends credits."
-          },
-          "rules": {
-            "type": "string",
-            "maxLength": 1000,
-            "description": "With sections: your own rules for where documents begin and end (for example 'keep every contract together'). Leave out for the default."
-          },
-          "tableCutoff": {
-            "type": "string",
-            "enum": [
-              "preserve"
-            ],
-            "description": "With sections: preserve reads whole tables when classifying (slower; for identifiers deep inside long tables)."
-          },
-          "parts": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "title": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 120,
-                  "description": "The title of this part, used to name its file."
-                },
-                "pages": {
-                  "type": "array",
-                  "items": {
-                    "type": "integer",
-                    "minimum": 1
-                  },
-                  "minItems": 1,
-                  "description": "The page numbers that go into this part, with 1 as the first page."
-                }
-              },
-              "required": [
-                "title",
-                "pages"
-              ],
-              "additionalProperties": false
-            },
-            "minItems": 1,
-            "maxItems": 200,
-            "description": "The cut to make: a title and the pages (1 is the first) of each part."
-          }
-        },
-        "required": [
-          "workspaceId"
         ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
@@ -488,8 +248,7 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 500,
-            "description": "How many events to return. Defaults to 50."
+            "description": "How many events to return. Defaults to 50. At most 500; a larger number is read as that."
           },
           "actor": {
             "type": "string",
@@ -540,9 +299,6 @@
             "description": "nextCursor of the previous answer, for the next page."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -581,17 +337,13 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "description": "How many emails to return. Defaults to 10."
+            "description": "How many emails to return. Defaults to 10. At most 50; a larger number is read as that."
           },
           "includeNotSaved": {
             "type": "boolean",
             "description": "Also list emails that have no saved files. By default only emails with files are listed."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -611,6 +363,16 @@
               "question"
             ],
             "description": "bug: something failed or behaved wrongly. missing_tool: you needed a tool or option that does not exist. improvement: it worked but could be better. question: you could not tell how something should work."
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "idea"
+            ],
+            "description": "How strongly this affected the task: blocker (could not finish), major (had to work around), minor (small friction), idea (suggestion)."
           },
           "summary": {
             "type": "string",
@@ -674,8 +436,7 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 200,
-            "description": "How many folders to return per page. Defaults to 200, or 50 when query is set."
+            "description": "How many folders to return per page. Defaults to 200, or 50 when query is set. At most 200; a larger number is read as that."
           },
           "cursor": {
             "type": "string",
@@ -683,9 +444,6 @@
             "description": "The nextCursor of the previous answer. Keep the other inputs the same."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -722,7 +480,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "name"
         ],
         "additionalProperties": false,
@@ -743,13 +500,9 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 40,
-            "description": "How many items to return. Defaults to 25."
+            "description": "How many items to return. Defaults to 25. At most 40; a larger number is read as that."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -778,7 +531,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId",
           "name"
         ],
@@ -838,9 +590,6 @@
             "description": "The new plain-text description, or null to clear it. Spaces at the ends and control characters are removed first, and the cleaned text can be up to 500 characters. Leave it out to keep the current description."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -859,13 +608,9 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 200,
-            "description": "How many tags to return. Defaults to 100."
+            "description": "How many tags to return. Defaults to 100. At most 200; a larger number is read as that."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -895,7 +640,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "tag",
           "name"
         ],
@@ -927,7 +671,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "tag"
         ],
         "additionalProperties": false,
@@ -965,7 +708,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId",
           "folderId"
         ],
@@ -997,7 +739,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "folderId",
           "name"
         ],
@@ -1036,7 +777,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "folderId",
           "parentFolderId"
         ],
@@ -1081,7 +821,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId"
         ],
         "additionalProperties": false,
@@ -1106,7 +845,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId"
         ],
         "additionalProperties": false,
@@ -1145,7 +883,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId",
           "versionId"
         ],
@@ -1335,7 +1072,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId"
         ],
         "additionalProperties": false,
@@ -1454,7 +1190,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId",
           "to"
         ],
@@ -1513,11 +1248,7 @@
               "rows": {
                 "type": "array",
                 "items": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "maxLength": 500
-                  }
+                  "type": "array"
                 },
                 "minItems": 1,
                 "maxItems": 500,
@@ -1556,7 +1287,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "name",
           "format"
         ],
@@ -1624,7 +1354,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId",
           "values"
         ],
@@ -1685,69 +1414,15 @@
                   "description": "Existing text to insert after. When omitted, the content goes at the end of the document."
                 },
                 "paragraphs": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "maxLength": 5000
-                  },
-                  "maxItems": 50,
-                  "description": "Paragraphs of text to insert."
+                  "type": "array"
                 },
                 "table": {
                   "type": "object",
-                  "properties": {
-                    "columns": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 60
-                      },
-                      "minItems": 1,
-                      "maxItems": 12,
-                      "description": "The column headings."
-                    },
-                    "rows": {
-                      "type": "array",
-                      "items": {
-                        "type": "array",
-                        "items": {
-                          "type": "string",
-                          "maxLength": 500
-                        }
-                      },
-                      "minItems": 1,
-                      "maxItems": 500,
-                      "description": "The table rows. Each row is a list of text values in column order."
-                    }
-                  },
-                  "required": [
-                    "columns",
-                    "rows"
-                  ],
-                  "additionalProperties": false,
-                  "description": "A table to insert."
+                  "additionalProperties": true
                 },
                 "image": {
                   "type": "object",
-                  "properties": {
-                    "fileId": {
-                      "type": "integer",
-                      "minimum": 1,
-                      "description": "The picture to insert (a PNG, JPG or GIF), as a file id."
-                    },
-                    "widthInches": {
-                      "type": "number",
-                      "minimum": 0.5,
-                      "maximum": 6,
-                      "description": "Width of the picture in inches. When omitted, the picture keeps its own size, scaled down if it is too big for the page."
-                    }
-                  },
-                  "required": [
-                    "fileId"
-                  ],
-                  "additionalProperties": false,
-                  "description": "A picture to insert."
+                  "additionalProperties": true
                 }
               },
               "additionalProperties": false
@@ -1811,25 +1486,7 @@
                   "description": "The name of the sheet to add the rows to. It must exist in the workbook."
                 },
                 "rows": {
-                  "type": "array",
-                  "items": {
-                    "type": "array",
-                    "items": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/properties/cells/items/properties/value/anyOf/0"
-                        },
-                        {
-                          "$ref": "#/properties/cells/items/properties/value/anyOf/1"
-                        }
-                      ]
-                    },
-                    "minItems": 1,
-                    "maxItems": 50
-                  },
-                  "minItems": 1,
-                  "maxItems": 200,
-                  "description": "The rows to add. Each row is a list of values in column order."
+                  "type": "array"
                 }
               },
               "required": [
@@ -1862,7 +1519,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileId"
         ],
         "additionalProperties": false,
@@ -1898,7 +1554,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileIds"
         ],
         "additionalProperties": false,
@@ -1937,9 +1592,6 @@
             "description": "Folders to restore, each a folder id from the bin."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -2005,7 +1657,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileName",
           "content"
         ],
@@ -2053,7 +1704,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileName",
           "contentBase64"
         ],
@@ -2094,16 +1744,13 @@
             "description": "Folder to save the file in. Omit for the library root."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
     },
     {
       "name": "tarkle_start_upload",
-      "description": "Starts uploading one file to a Tarkle workspace. Returns signed URLs for sending the bytes directly to storage with HTTP PUT (no Authorization header). Up to 1 GB is one URL; larger files are split into 512 MB parts (a 10 GB file is 20 URLs; more URLs can be requested for later parts). The result includes the exact shell command. Size limit: the plan's file upload limit when the assistant runs on the person's computer; 5 GB in a web chat app. Requires the client to be able to run shell commands and reach the network. Upload progress is read from the upload's status.",
+      "description": "Starts uploading one file to a Tarkle workspace. Returns signed URLs for sending the bytes directly to storage with HTTP PUT (no Authorization header). Up to 1 GB is one URL; larger files are split into 512 MB parts (a 10 GB file is 20 URLs; more URLs can be requested for later parts). The result describes each HTTP request (address, method and headers) as data; it contains no command to run. Size limit: the plan's file upload limit when the assistant runs on the person's computer; 5 GB in a web chat app. Needs a client that can send HTTP requests from the computer that holds the file. Upload progress is read from the upload's status.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2135,7 +1782,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileName",
           "sizeBytes"
         ],
@@ -2222,8 +1868,7 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "description": "How many share links to return in one page. 25 when omitted."
+            "description": "How many share links to return in one page. 25 when omitted. At most 50; a larger number is read as that."
           },
           "cursor": {
             "type": "string",
@@ -2231,9 +1876,6 @@
             "description": "The nextCursor from the previous answer, to get the next page."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -2279,8 +1921,7 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 200,
-            "description": "How many events to return in one page. 50 when omitted."
+            "description": "How many events to return in one page. 50 when omitted. At most 200; a larger number is read as that."
           },
           "cursor": {
             "type": "string",
@@ -2289,7 +1930,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "transferId"
         ],
         "additionalProperties": false,
@@ -2317,9 +1957,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -2372,7 +2009,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "fileIds",
           "title"
         ],
@@ -2418,7 +2054,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "folderId",
           "title"
         ],
@@ -2459,7 +2094,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "transferId",
           "contactIds"
         ],
@@ -2499,6 +2133,18 @@
             ],
             "description": "When the transfer expires, as an ISO date in the future. Send null for no expiry. Left unchanged when omitted."
           },
+          "redirectUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A full https:// address to send a visitor to when the link has expired, been used up or reached its limit, instead of the ended page. Send null to remove it. A disabled or deleted link never redirects. Left unchanged when omitted."
+          },
           "confirmationCode": {
             "type": "string",
             "maxLength": 64,
@@ -2506,7 +2152,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "transferId"
         ],
         "additionalProperties": false,
@@ -2552,7 +2197,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "title"
         ],
         "additionalProperties": false,
@@ -2577,7 +2221,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "requestId"
         ],
         "additionalProperties": false,
@@ -2607,7 +2250,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "requestId"
         ],
         "additionalProperties": false,
@@ -2637,7 +2279,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "requestId"
         ],
         "additionalProperties": false,
@@ -2665,9 +2306,6 @@
             "description": "Which requests to list: only active ones, only completed ones, or all. All is used when omitted."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -2690,7 +2328,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "requestId"
         ],
         "additionalProperties": false,
@@ -2709,9 +2346,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -2735,13 +2369,9 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "description": "The most contacts to return. 25 when omitted."
+            "description": "The most contacts to return. 25 when omitted. At most 50; a larger number is read as that."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -2786,7 +2416,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "email",
           "firstName"
         ],
@@ -2818,7 +2447,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "contactId",
           "organizationName"
         ],
@@ -2854,7 +2482,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "contactId"
         ],
         "additionalProperties": false,
@@ -2888,7 +2515,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "contactId",
           "enabled"
         ],
@@ -2919,7 +2545,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "contactId"
         ],
         "additionalProperties": false,
@@ -2950,7 +2575,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "contactId",
           "limitGb"
         ],
@@ -2970,9 +2594,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -3015,7 +2636,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "name"
         ],
         "additionalProperties": false,
@@ -3050,7 +2670,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "teamFolderId"
         ],
         "additionalProperties": false,
@@ -3090,7 +2709,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "email",
           "role"
         ],
@@ -3121,7 +2739,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "teamFolderId",
           "memberUserId"
         ],
@@ -3152,7 +2769,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "teamFolderId",
           "memberUserId"
         ],
@@ -3172,9 +2788,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -3211,7 +2824,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "memberUserId",
           "role"
         ],
@@ -3247,7 +2859,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "memberUserId"
         ],
         "additionalProperties": false,
@@ -3266,9 +2877,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -3296,7 +2904,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "invitationId"
         ],
         "additionalProperties": false,
@@ -3326,7 +2933,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "invitationId"
         ],
         "additionalProperties": false,
@@ -3482,29 +3088,7 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "properties": {
-                    "name": {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "maxLength": 60
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ],
-                      "description": "A name for this extra color."
-                    },
-                    "value": {
-                      "type": "string",
-                      "pattern": "^#[0-9a-fA-F]{3,8}$",
-                      "description": "The extra color."
-                    }
-                  },
-                  "required": [
-                    "value"
-                  ],
-                  "additionalProperties": false
+                  "additionalProperties": true
                 },
                 "maxItems": 30,
                 "description": "Replaces the whole extra color list."
@@ -3572,32 +3156,7 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "The member's id. Including it keeps the member's photo."
-                    },
-                    "name": {
-                      "type": "string",
-                      "maxLength": 80,
-                      "description": "The person's name."
-                    },
-                    "title": {
-                      "type": "string",
-                      "maxLength": 80,
-                      "description": "The person's job title."
-                    },
-                    "photo_url": {
-                      "type": "string",
-                      "format": "uri",
-                      "maxLength": 2048,
-                      "description": "A public https image address for the member's photo. It is fetched after the text is saved."
-                    }
-                  },
-                  "required": [
-                    "name"
-                  ],
-                  "additionalProperties": false
+                  "additionalProperties": true
                 },
                 "maxItems": 24,
                 "description": "The people shown in the section. The list replaces the stored one."
@@ -3670,38 +3229,7 @@
                   "description": "The section's body text. Use a blank line between paragraphs, '- ' for bullets and '## ' for a heading."
                 },
                 "images": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "url": {
-                        "type": "string",
-                        "format": "uri",
-                        "maxLength": 2048,
-                        "description": "A public https image address, fetched after the text is saved."
-                      },
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "image",
-                          "do",
-                          "dont"
-                        ],
-                        "description": "Labels the picture as a plain image, a do example or a don't example."
-                      },
-                      "caption": {
-                        "type": "string",
-                        "maxLength": 200,
-                        "description": "A caption shown with the picture."
-                      }
-                    },
-                    "required": [
-                      "url"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "maxItems": 12,
-                  "description": "Pictures to add to the section: public https image addresses, fetched after the text is saved. kind: image, do or dont."
+                  "type": "array"
                 }
               },
               "additionalProperties": false
@@ -3797,7 +3325,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "name",
           "industry",
           "summary"
@@ -3824,7 +3351,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "brandId"
         ],
         "additionalProperties": false,
@@ -3949,29 +3475,7 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "properties": {
-                    "name": {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "maxLength": 60
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ],
-                      "description": "A name for this extra color."
-                    },
-                    "value": {
-                      "type": "string",
-                      "pattern": "^#[0-9a-fA-F]{3,8}$",
-                      "description": "The extra color."
-                    }
-                  },
-                  "required": [
-                    "value"
-                  ],
-                  "additionalProperties": false
+                  "additionalProperties": true
                 },
                 "maxItems": 30,
                 "description": "Replaces the whole extra color list."
@@ -4039,32 +3543,7 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "The member's id. Keeps the member's photo."
-                    },
-                    "name": {
-                      "type": "string",
-                      "maxLength": 80,
-                      "description": "The person's name."
-                    },
-                    "title": {
-                      "type": "string",
-                      "maxLength": 80,
-                      "description": "The person's job title."
-                    },
-                    "photo_url": {
-                      "type": "string",
-                      "format": "uri",
-                      "maxLength": 2048,
-                      "description": "A public https image address for the member's photo. It is fetched after the text is saved."
-                    }
-                  },
-                  "required": [
-                    "name"
-                  ],
-                  "additionalProperties": false
+                  "additionalProperties": true
                 },
                 "maxItems": 24,
                 "description": "The people shown in the section. The list replaces the stored one."
@@ -4137,38 +3616,7 @@
                   "description": "The section's body text. Use a blank line between paragraphs, '- ' for bullets and '## ' for a heading."
                 },
                 "images": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "url": {
-                        "type": "string",
-                        "format": "uri",
-                        "maxLength": 2048,
-                        "description": "A public https image address, fetched after the text is saved."
-                      },
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "image",
-                          "do",
-                          "dont"
-                        ],
-                        "description": "Labels the picture as a plain image, a do example or a don't example."
-                      },
-                      "caption": {
-                        "type": "string",
-                        "maxLength": 200,
-                        "description": "A caption shown with the picture."
-                      }
-                    },
-                    "required": [
-                      "url"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "maxItems": 12,
-                  "description": "Pictures to add to the section: public https image addresses, fetched after the text is saved. kind: image, do or dont."
+                  "type": "array"
                 }
               },
               "additionalProperties": false
@@ -4251,7 +3699,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "brandId"
         ],
         "additionalProperties": false,
@@ -4351,7 +3798,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "brandId",
           "slot",
           "url"
@@ -4384,7 +3830,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "brandId",
           "domain"
         ],
@@ -4410,7 +3855,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "brandId"
         ],
         "additionalProperties": false,
@@ -4440,7 +3884,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "brandId"
         ],
         "additionalProperties": false,
@@ -4471,7 +3914,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "domain"
         ],
         "additionalProperties": false,
@@ -4490,9 +3932,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -4514,9 +3953,6 @@
             "description": "The code returned by the first call for these exact inputs."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -4619,9 +4055,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -4778,9 +4211,6 @@
             "description": "The code returned by the first call for these exact inputs."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -4808,7 +4238,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "slug"
         ],
         "additionalProperties": false,
@@ -4855,9 +4284,6 @@
             "description": "The id of the workspace that holds the file. Used with fileId. Defaults to workspaceId."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -4984,9 +4410,6 @@
             "description": "The workspace's id."
           }
         },
-        "required": [
-          "workspaceId"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
@@ -5023,13 +4446,33 @@
                 "file.uploaded",
                 "gallery.paid",
                 "item.details_changed",
+                "file_request.submitted",
+                "sign.sent",
+                "sign.viewed",
+                "sign.signed",
+                "sign.completed",
+                "sign.declined",
+                "sign.expired",
+                "sign.voided",
+                "sign.reminded",
                 "transfer.opened",
                 "transfer.downloaded",
-                "transfer.access_denied"
+                "transfer.access_denied",
+                "room.created",
+                "room.viewed",
+                "room.document_viewed",
+                "room.document_downloaded",
+                "room.nda_accepted",
+                "room.question_asked",
+                "room.request_fulfilled",
+                "room.closed",
+                "room.viewer_added",
+                "room.viewer_revoked",
+                "room.signature_completed"
               ]
             },
             "minItems": 1,
-            "maxItems": 14,
+            "maxItems": 34,
             "description": "The event names to send, named exactly."
           },
           "description": {
@@ -5051,7 +4494,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "url",
           "events"
         ],
@@ -5096,13 +4538,33 @@
                 "file.uploaded",
                 "gallery.paid",
                 "item.details_changed",
+                "file_request.submitted",
+                "sign.sent",
+                "sign.viewed",
+                "sign.signed",
+                "sign.completed",
+                "sign.declined",
+                "sign.expired",
+                "sign.voided",
+                "sign.reminded",
                 "transfer.opened",
                 "transfer.downloaded",
-                "transfer.access_denied"
+                "transfer.access_denied",
+                "room.created",
+                "room.viewed",
+                "room.document_viewed",
+                "room.document_downloaded",
+                "room.nda_accepted",
+                "room.question_asked",
+                "room.request_fulfilled",
+                "room.closed",
+                "room.viewer_added",
+                "room.viewer_revoked",
+                "room.signature_completed"
               ]
             },
             "minItems": 1,
-            "maxItems": 14,
+            "maxItems": 34,
             "description": "The new list of event names, named exactly. It replaces the current list."
           },
           "description": {
@@ -5128,7 +4590,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "webhookId"
         ],
         "additionalProperties": false,
@@ -5158,7 +4619,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "webhookId"
         ],
         "additionalProperties": false,
@@ -5183,7 +4643,6 @@
           }
         },
         "required": [
-          "workspaceId",
           "webhookId"
         ],
         "additionalProperties": false,
@@ -5209,12 +4668,10 @@
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "description": "How many deliveries to return, newest first. If omitted, 25 are returned."
+            "description": "How many deliveries to return, newest first. If omitted, 25 are returned. At most 50; a larger number is read as that."
           }
         },
         "required": [
-          "workspaceId",
           "webhookId"
         ],
         "additionalProperties": false,
