@@ -9,14 +9,14 @@ Help the user check their connection and take a first useful action. Keep it sho
 
 ## 1. Check the connection
 
-1. Call `tarkle_whoami` to see who is signed in. It also gives the plan of the organization they own, or null when they own none.
+1. Call `tarkle_whoami` to see who is signed in. It also gives the name of the organization they own, or null when they own none.
 2. Call `tarkle_list_workspaces` to see the workspaces they can reach, their role in each, and `canShare`.
 
 If either call fails because the user is not signed in, ask them to reconnect Tarkle and sign in with their Tarkle account. If they have no workspace, tell them to create one on Tarkle's website first.
 
 ## 2. Tell the user what you found
 
-- Their name, and the plan of the organization they own if there is one. A workspace they joined can be on another plan, and `tarkle_whoami` does not say which, so do not state a plan for it.
+- Their name, and the organization they own if there is one. Do not state a plan: Tarkle does not return one.
 - Each workspace with their role. Say which ones allow uploads and share links (`canShare` true). Uploading and creating links or file requests only work there.
 
 If an action fails, pass on what Tarkle's answer says.
