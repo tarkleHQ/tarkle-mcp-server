@@ -118,7 +118,7 @@ Many of these tools first return a preview, and your assistant asks you to confi
 
 ## AI models
 
-No AI model writes an answer in this connector: your own assistant writes everything it tells you. Searching and reading use no AI. Search matches your words against text Tarkle has already stored, and reading returns that stored text. Neither prepares a file first, sends any file content to an AI provider, or uses AI credits. A file that Tarkle has not prepared yet, such as a scan or a recording, is refused with the reason. Tarkle does not use your files to train AI models.
+No AI model writes an answer in this connector: your own assistant writes everything it tells you. Searching and reading use no AI. Search matches your words against text Tarkle has already stored, and reading returns that stored text. Neither prepares a file first, sends any file content to an AI provider, or uses AI credits. A file that Tarkle has not prepared yet, such as a scan or a recording, is refused with the reason, and asking again does not help: Tarkle prepares a file when someone opens it in Ask about files in the app. Tarkle does not use your files to train AI models.
 
 ## What this plugin runs and sends
 
