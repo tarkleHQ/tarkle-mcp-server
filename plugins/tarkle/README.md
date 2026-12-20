@@ -35,14 +35,14 @@ Many of these tools first return a preview, and your assistant asks you to confi
 
 No AI model writes an answer in this plugin: Claude, the assistant you chose, writes everything it tells you.
 
-When you search or read a file that Tarkle has not prepared for search yet (a Word or text file, a PDF, a scan or an audio or video recording), Tarkle prepares it first, and the text of that file is sent to AI providers. By default these are OpenAI models (search indexing, text recognition of scans and speech transcription, routed through Vercel's AI Gateway). If the workspace's organization has added its own Anthropic, Google or OpenAI key, that provider does the text recognition and the indexing text instead, and bills the key's owner; search vectors and speech transcription still use OpenAI on the workspace's AI credits. Tarkle does not use your files to train AI models. Files Tarkle has already prepared need no further AI processing.
+Searching and reading use no AI. Search matches your words against text Tarkle has already stored, and reading returns that stored text. Neither prepares a file first, sends any file content to an AI provider, or uses AI credits. A file that Tarkle has not prepared yet, such as a scan or a recording, is refused with the reason. Tarkle does not use your files to train AI models.
 
 ## What this plugin runs and sends
 
 - **Nothing runs on your computer.** The plugin holds no code or scripts: one remote MCP server and two skills.
 - **One service.** Claude talks only to Tarkle's MCP server at `mcp.tarkle.tech`, over HTTPS. Sign-in uses OAuth with your Tarkle account; the plugin stores no password or key.
 - **What is sent to Tarkle.** The inputs of each tool Claude calls, for example a search query, a file name, text to save as a file, or the address of a file to save. Tarkle answers with the workspaces, files and links your account can open.
-- **What is not sent.** The plugin does not read your other files, your chat history or your environment variables, and sends nothing to anyone other than Tarkle, except the file preparation described under AI models.
+- **What is not sent.** The plugin does not read your other files, your chat history or your environment variables, and sends nothing to anyone other than Tarkle.
 - **What Tarkle keeps.** The files and changes you make through the tools, and a record of those actions in the workspace's activity log.
 
 ## Privacy and support

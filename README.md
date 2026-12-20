@@ -118,7 +118,7 @@ Many of these tools first return a preview, and your assistant asks you to confi
 
 ## AI models
 
-No AI model writes an answer in this connector: your own assistant writes everything it tells you. When you search or read a file that Tarkle has not prepared for search yet (a Word or text file, a PDF, a scan or an audio or video recording), Tarkle prepares it first, and the text of that file is sent to AI providers. By default these are OpenAI models (search indexing, text recognition of scans and speech transcription, routed through Vercel's AI Gateway). If the workspace's organization has added its own Anthropic, Google or OpenAI key, that provider does the text recognition and the indexing text instead, and bills the key's owner; search vectors and speech transcription still use OpenAI on the workspace's AI credits. Tarkle does not use your files to train AI models.
+No AI model writes an answer in this connector: your own assistant writes everything it tells you. Searching and reading use no AI. Search matches your words against text Tarkle has already stored, and reading returns that stored text. Neither prepares a file first, sends any file content to an AI provider, or uses AI credits. A file that Tarkle has not prepared yet, such as a scan or a recording, is refused with the reason. Tarkle does not use your files to train AI models.
 
 ## What this plugin runs and sends
 
