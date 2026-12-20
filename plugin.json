@@ -31,7 +31,7 @@
       "interface": {
         "displayName": "Tarkle",
         "shortDescription": "Find, share and collect files",
-        "longDescription": "Tarkle is a file sharing service. Connect it to search inside your files, read them, save notes and reports as files, organize folders, create public share links and collect files with a file request link.\n\nTarkle acts as the signed-in person and only reaches the workspaces and files that person can open. Your assistant asks you to confirm public share links, file requests and deletions. When you search or read a file Tarkle has not prepared yet (a document, scan or recording), Tarkle sends its text to AI providers to prepare it: OpenAI by default, Reducto for scanned pages, or your organization's own Anthropic, Google or OpenAI key; no model writes an answer for you but your own assistant.",
+        "longDescription": "Tarkle is a file sharing service. Connect it to search inside your files, read them, save notes and reports as files, organize folders, create public share links and collect files with a file request link.\n\nTarkle acts as the signed-in person and only reaches the workspaces and files that person can open. Your assistant asks you to confirm public share links, file requests and deletions. When you search or read a file Tarkle has not prepared yet (a document, scan or recording), Tarkle sends its text to AI providers to prepare it: OpenAI by default, or your organization's own Anthropic, Google or OpenAI key; no model writes an answer for you but your own assistant.",
         "developerName": "Tarkle",
         "category": "Productivity",
         "capabilities": [
